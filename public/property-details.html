@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Family House | HavenHub</title>
+  <link rel="stylesheet" href="details.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <header class="header">
+    <nav class="navbar container">
+      <a href="index.html" class="logo">⌂ HavenHub</a>
+
+      <button class="menu-toggle" id="menuToggle"
+              aria-label="Open navigation" aria-expanded="false">
+        ☰
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="index.html#listings">Explore</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="index.html#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <span>›</span>
+      <a href="index.html#listings">Properties</a>
+      <span>›</span>
+      <span>Modern Family House</span>
+    </div>
+
+    <!-- Property title -->
+    <section class="property-heading">
+      <div>
+        <span class="property-type">FOR SALE</span>
+        <h1>Modern Family House</h1>
+        <p class="location">📍 Ruiru, Kiambu County, Kenya</p>
+      </div>
+      <div class="heading-actions">
+        <button class="outline-button" id="shareButton">↗ Share</button>
+        <button class="outline-button" id="favoriteButton">♡ Save</button>
+      </div>
+    </section>
+
+    <!-- Image gallery -->
+    <section class="gallery">
+      <div class="main-image">
+        <img
+          src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200"
+          alt="Modern family house exterior"
+        >
+      </div>
+
+      <div class="side-images">
+        <img
+          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800"
+          alt="Modern house living room"
+        >
+        <img
+          src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+          alt="Modern house interior"
+        >
+        <img
+          src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800"
+          alt="House dining area"
+        >
+        <img
+          src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800"
+          alt="Modern house kitchen"
+        >
+      </div>
+    </section>
+
+    <!-- Property details and contact -->
+    <section class="details-layout">
+      <div class="main-details">
+        <div class="price-section">
+          <div>
+            <span class="small-label">Asking price</span>
+            <h2>KSh 18,500,000</h2>
+          </div>
+          <span class="verified">✓ Verified listing</span>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <span class="feature-icon">🛏</span>
+            <div><strong>4</strong><small>Bedrooms</small></div>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">🛁</span>
+            <div><strong>3</strong><small>Bathrooms</small></div>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">🚗</span>
+            <div><strong>2</strong><small>Parking spaces</small></div>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">📐</span>
+            <div><strong>500</strong><small>Sq. metres</small></div>
+          </div>
+        </div>
+
+        <section class="content-section">
+          <h2>Property Overview</h2>
+          <p>
+            Discover this beautiful modern family home located in
+            Ruiru, Kiambu County. Designed for comfortable family
+            living, the property features spacious bedrooms, a
+            contemporary kitchen, a welcoming living room and a
+            landscaped garden.
+          </p>
+          <p>
+            Its convenient location provides access to schools,
+            shopping centres and major roads, making it an excellent
+            option for families looking for a comfortable home.
+          </p>
+        </section>
+
+        <section class="content-section">
+          <h2>Property Features</h2>
+          <div class="amenities">
+            <span>✓ Spacious living room</span>
+            <span>✓ Modern fitted kitchen</span>
+            <span>✓ 4 bedrooms</span>
+            <span>✓ 3 bathrooms</span>
+            <span>✓ Large garden</span>
+            <span>✓ Secure parking</span>
+            <span>✓ Gated compound</span>
+            <span>✓ Water supply</span>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <h2>Location</h2>
+          <p>Ruiru, Kiambu County, Kenya</p>
+          <div class="map-placeholder">
+            <span>📍</span>
+            <strong>Ruiru, Kiambu</strong>
+            <p>Property location map will appear here.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Contact agent sidebar -->
+      <aside class="contact-card" id="contact">
+        <h2>Interested in this property?</h2>
+        <p class="contact-subtitle">
+          Contact our agent to arrange a viewing or ask questions.
+        </p>
+
+        <div class="agent">
+          <div class="agent-avatar">SW</div>
+          <div>
+            <strong>Edwin Derick Omondi</strong>
+            <span>Property Agent</span>
+          </div>
+        </div>
+
+        <form id="contactForm">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name"
+                 placeholder="Enter your name" required>
+
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email"
+                 placeholder="Enter your email" required>
+
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone"
+                 placeholder="+254 7XX XXX XXX">
+
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" rows="4"
+            placeholder="I'm interested in this property..."
+            required></textarea>
+
+          <button type="submit" class="contact-button">
+            Send Enquiry
+          </button>
+        </form>
+
+        <a href="tel:+254712345678" class="call-button">
+          ☎ Call Agent
+        </a>
+
+        <p class="contact-note">
+          This is a demonstration form. Enquiries are not sent
+          until a backend or email service is connected.
+        </p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="logo footer-logo">⌂ HavenHub</a>
+      <p>Discover spaces. Find your place.</p>
+      <a href="index.html">Back to homepage ↑</a>
+    </div>
+  </footer>
+
+  <script src="details.js"></script>
+</body>
+</html>

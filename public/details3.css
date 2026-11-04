@@ -1,0 +1,1207 @@
+
+/* =========================================================
+   HAVENHUB - NAIROBI CITY APARTMENT
+   File: details3.css
+
+   Theme: Green and white
+   Fonts: DM Sans and Manrope
+   Page: details3.html
+========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL RESET AND VARIABLES
+========================================================= */
+
+:root {
+    --primary: #1d624f;
+    --primary-dark: #164b3d;
+    --primary-light: #eaf4ef;
+
+    --white: #ffffff;
+    --background: #f8faf9;
+    --surface: #ffffff;
+
+    --text: #26332e;
+    --text-light: #68756f;
+
+    --border: #e2e9e5;
+    --muted: #f1f5f2;
+
+    --success: #23865b;
+    --danger: #c0392b;
+
+    --shadow-sm: 0 3px 12px rgba(20, 50, 38, 0.05);
+    --shadow-md: 0 8px 25px rgba(20, 50, 38, 0.08);
+    --shadow-lg: 0 15px 40px rgba(20, 50, 38, 0.12);
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+
+    --transition: 0.25s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Manrope", sans-serif;
+    color: var(--text);
+    line-height: 1.3;
+}
+
+p {
+    color: var(--text-light);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+::selection {
+    background: var(--primary);
+    color: var(--white);
+}
+
+
+/* =========================================================
+   2. NAVIGATION BAR
+========================================================= */
+
+.navbar {
+    width: 100%;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    width: min(1200px, 92%);
+    min-height: 78px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+/* HavenHub logo */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--primary);
+    font-family: "Manrope", sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.logo:hover {
+    color: var(--primary-dark);
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+    background: var(--primary);
+    color: var(--white);
+
+    font-size: 25px;
+    line-height: 1;
+}
+
+/* Navigation links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.nav-links a {
+    color: #52615a;
+    font-size: 13px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* Login and registration */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.login-btn,
+.register-btn {
+    min-height: 42px;
+    padding: 10px 17px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        transform var(--transition);
+}
+
+.login-btn {
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--primary);
+}
+
+.login-btn:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.register-btn {
+    background: var(--primary);
+    color: var(--white);
+    border: 1px solid var(--primary);
+}
+
+.register-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   3. MAIN PAGE CONTAINER
+========================================================= */
+
+.details-page {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 28px 0 80px;
+}
+
+
+/* =========================================================
+   4. BREADCRUMB NAVIGATION
+========================================================= */
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 30px;
+
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+.breadcrumb a {
+    color: var(--text-light);
+}
+
+.breadcrumb a:hover {
+    color: var(--primary);
+}
+
+.breadcrumb span:last-child {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   5. PROPERTY HEADING
+========================================================= */
+
+.property-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    margin-bottom: 28px;
+}
+
+.property-category {
+    margin-bottom: 10px;
+
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.property-heading h1 {
+    margin-bottom: 10px;
+
+    font-size: clamp(27px, 3.5vw, 39px);
+    font-weight: 800;
+    letter-spacing: -1.1px;
+}
+
+.property-location {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 15px;
+    color: var(--text-light);
+}
+
+
+/* =========================================================
+   6. PROPERTY IMAGE GALLERY
+========================================================= */
+
+.property-gallery {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 14px;
+
+    width: 100%;
+    height: 440px;
+    margin-bottom: 42px;
+}
+
+.main-image,
+.gallery-image {
+    position: relative;
+    overflow: hidden;
+
+    background: #e9efeb;
+    border-radius: var(--radius-lg);
+}
+
+.main-image {
+    height: 100%;
+}
+
+.gallery-side {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 14px;
+    min-height: 0;
+}
+
+.gallery-image {
+    min-height: 0;
+}
+
+.main-image img,
+.gallery-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.main-image:hover img,
+.gallery-image:hover img {
+    transform: scale(1.04);
+}
+
+
+/* =========================================================
+   7. DETAILS AND ENQUIRY LAYOUT
+========================================================= */
+
+.details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.85fr);
+    align-items: start;
+    gap: 38px;
+}
+
+.property-information {
+    min-width: 0;
+}
+
+.property-summary,
+.property-features,
+.property-location-section {
+    padding: 0 0 30px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border);
+}
+
+.property-summary h2,
+.property-features h2,
+.property-location-section h2 {
+    margin-bottom: 16px;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.property-summary p,
+.property-location-section p {
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.property-location-section p + p {
+    margin-top: 10px;
+}
+
+
+/* =========================================================
+   8. PROPERTY FEATURES
+========================================================= */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    min-width: 0;
+    padding: 17px;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition);
+}
+
+.feature-item:hover {
+    border-color: #bdd9ca;
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+}
+
+.feature-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary-light);
+    border-radius: 11px;
+
+    font-size: 21px;
+}
+
+.feature-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.feature-item strong {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.feature-item > div span {
+    color: var(--text-light);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   9. ENQUIRY CARD
+========================================================= */
+
+.contact-card {
+    min-width: 0;
+    padding: 26px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-md);
+}
+
+.contact-card-header {
+    margin-bottom: 24px;
+}
+
+.contact-card-header h2 {
+    margin-bottom: 8px;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.contact-card-header p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   10. FORM GROUPS
+========================================================= */
+
+#contactForm {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    min-height: 46px;
+
+    padding: 12px 14px;
+
+    color: var(--text);
+    background: var(--white);
+
+    border: 1px solid #dce5df;
+    border-radius: var(--radius-sm);
+
+    outline: none;
+
+    font-size: 13px;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9aa69f;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 3px rgba(29, 98, 79, 0.1);
+}
+
+.form-group input[type="date"] {
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   11. SEND ENQUIRY BUTTON
+========================================================= */
+
+.submit-btn {
+    width: 100%;
+    min-height: 49px;
+
+    margin-top: 3px;
+    padding: 13px 18px;
+
+    background: var(--primary);
+    color: var(--white);
+
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-sm);
+
+    font-size: 14px;
+    font-weight: 800;
+
+    transition:
+        background var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.submit-btn:hover {
+    background: var(--primary-dark);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+.contact-note {
+    margin-top: 15px;
+
+    color: var(--text-light);
+    font-size: 11px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+
+/* =========================================================
+   12. PAYMENT METHODS SECTION
+========================================================= */
+
+.payment-section {
+    margin-top: 28px;
+    padding-top: 25px;
+
+    border-top: 1px solid var(--border);
+}
+
+.payment-section h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.payment-description {
+    margin-bottom: 18px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#paymentMethodForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.payment-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 54px;
+    padding: 10px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        border-color var(--transition),
+        background var(--transition);
+}
+
+.payment-option:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.payment-option:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.payment-option input[type="radio"] {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.payment-icon {
+    min-width: 36px;
+    padding: 4px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f2f5f3;
+    border-radius: 5px;
+
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.payment-notice {
+    padding: 12px;
+
+    background: #f6f8f6;
+    border-radius: var(--radius-sm);
+
+    color: var(--text-light);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.payment-submit {
+    width: 100%;
+    min-height: 47px;
+
+    padding: 12px 15px;
+
+    background: var(--white);
+    color: var(--primary);
+
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    font-weight: 800;
+
+    transition:
+        color var(--transition),
+        background var(--transition);
+}
+
+.payment-submit:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.payment-message {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   13. FOOTER
+========================================================= */
+
+.footer {
+    background: #123c31;
+    color: var(--white);
+    padding: 55px 0 0;
+}
+
+.footer-container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding-bottom: 40px;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 50px;
+}
+
+.footer .logo {
+    color: var(--white);
+}
+
+.footer .logo-icon {
+    background: var(--white);
+    color: var(--primary);
+}
+
+.footer-brand p {
+    max-width: 350px;
+    margin-top: 17px;
+
+    color: #d0dfd8;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.footer-links h3 {
+    margin-bottom: 7px;
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.footer-links a {
+    color: #d0dfd8;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    padding: 20px 4%;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #c8d8d1;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   14. ACCESSIBILITY
+========================================================= */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(29, 98, 79, 0.4);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   15. TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    .nav-container {
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .login-btn,
+    .register-btn {
+        padding: 9px 12px;
+    }
+
+    .property-gallery {
+        height: 370px;
+    }
+
+    .details-layout {
+        grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.9fr);
+        gap: 25px;
+    }
+
+    .contact-card {
+        padding: 22px;
+    }
+
+}
+
+
+/* =========================================================
+   16. SMALL TABLETS AND LARGE PHONES
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .nav-container {
+        width: 92%;
+        min-height: auto;
+        padding: 16px 0;
+
+        flex-wrap: wrap;
+        row-gap: 15px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav-actions {
+        margin-left: auto;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+
+        padding-top: 13px;
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .details-page {
+        padding-top: 23px;
+    }
+
+    .property-gallery {
+        height: 320px;
+        gap: 10px;
+    }
+
+    .gallery-side {
+        gap: 10px;
+    }
+
+    .details-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .property-information {
+        width: 100%;
+    }
+
+    .contact-card {
+        width: 100%;
+        max-width: none;
+    }
+
+    .footer-container {
+        gap: 30px;
+    }
+
+}
+
+
+/* =========================================================
+   17. MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 560px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .nav-container {
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 19px;
+        gap: 7px;
+    }
+
+    .logo-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 22px;
+    }
+
+    .nav-actions {
+        gap: 7px;
+    }
+
+    .login-btn,
+    .register-btn {
+        min-height: 37px;
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .nav-links {
+        gap: 10px 16px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .details-page {
+        width: 92%;
+        padding: 20px 0 50px;
+    }
+
+    .breadcrumb {
+        gap: 7px;
+        margin-bottom: 22px;
+        font-size: 11px;
+    }
+
+    .property-heading {
+        align-items: flex-start;
+        margin-bottom: 22px;
+    }
+
+    .property-category {
+        font-size: 10px;
+    }
+
+    .property-heading h1 {
+        font-size: 27px;
+        letter-spacing: -0.7px;
+    }
+
+    .property-location {
+        font-size: 13px;
+    }
+
+    .property-gallery {
+        height: auto;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 30px;
+    }
+
+    .main-image {
+        height: 270px;
+    }
+
+    .gallery-side {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 140px;
+        gap: 10px;
+    }
+
+    .main-image,
+    .gallery-image {
+        border-radius: 13px;
+    }
+
+    .property-summary,
+    .property-features,
+    .property-location-section {
+        padding-bottom: 23px;
+        margin-bottom: 23px;
+    }
+
+    .property-summary h2,
+    .property-features h2,
+    .property-location-section h2 {
+        font-size: 19px;
+    }
+
+    .property-summary p,
+    .property-location-section p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .feature-item {
+        padding: 14px;
+    }
+
+    .contact-card {
+        padding: 20px 16px;
+        border-radius: 15px;
+    }
+
+    .contact-card-header h2 {
+        font-size: 20px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 14px;
+    }
+
+    .payment-options {
+        gap: 8px;
+    }
+
+    .payment-option {
+        padding: 8px;
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    .payment-icon {
+        min-width: 31px;
+        font-size: 9px;
+    }
+
+    .footer {
+        padding-top: 38px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-bottom: 30px;
+    }
+
+    .footer-brand p {
+        font-size: 12px;
+    }
+
+    .footer-bottom {
+        padding: 18px 4%;
+    }
+
+}
+
+
+/* =========================================================
+   18. VERY SMALL MOBILE SCREENS
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .nav-container {
+        align-items: flex-start;
+    }
+
+    .nav-actions {
+        gap: 5px;
+    }
+
+    .login-btn,
+    .register-btn {
+        padding: 7px 8px;
+        font-size: 10px;
+    }
+
+    .property-heading h1 {
+        font-size: 24px;
+    }
+
+    .main-image {
+        height: 220px;
+    }
+
+    .gallery-side {
+        grid-template-rows: 110px;
+    }
+
+    .contact-card {
+        padding: 16px 12px;
+    }
+
+    .payment-options {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* =========================================================
+   19. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

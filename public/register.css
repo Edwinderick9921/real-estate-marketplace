@@ -1,0 +1,332 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7f6;
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.register-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   LEFT BRANDING
+========================================= */
+
+.register-brand {
+    width: 45%;
+    background: #1d624f;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 50px;
+}
+
+.brand-content {
+    max-width: 400px;
+}
+
+.brand-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.brand-content p {
+    font-size: 18px;
+    line-height: 1.7;
+    opacity: 0.9;
+}
+
+
+/* =========================================
+   RIGHT FORM
+========================================= */
+
+.register-form-container {
+    width: 55%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px;
+}
+
+.register-form {
+    width: 100%;
+    max-width: 480px;
+}
+
+.register-form h2 {
+    color: #222;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+
+/* =========================================
+   FORM GROUP
+========================================= */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #1d624f;
+}
+
+
+/* =========================================
+   PASSWORD
+========================================= */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 45px;
+}
+
+.password-toggle {
+    position: absolute;
+
+    right: 10px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    font-size: 16px;
+}
+
+
+/* =========================================
+   TERMS
+========================================= */
+
+.terms {
+    margin: 18px 0;
+}
+
+.terms label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+
+    font-size: 13px;
+    color: #666;
+
+    cursor: pointer;
+}
+
+.terms input {
+    margin-top: 2px;
+}
+
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.message {
+    display: none;
+
+    padding: 10px;
+    margin-bottom: 15px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+.message.error {
+    display: block;
+    background: #fdecec;
+    color: #b42318;
+}
+
+.message.success {
+    display: block;
+    background: #eaf7f1;
+    color: #176b4d;
+}
+
+
+/* =========================================
+   REGISTER BUTTON
+========================================= */
+
+.register-submit {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #1d624f;
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.3s;
+}
+
+.register-submit:hover {
+    background: #154c3d;
+}
+
+.register-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   LOGIN LINK
+========================================= */
+
+.login-text {
+    text-align: center;
+
+    margin-top: 22px;
+
+    color: #777;
+
+    font-size: 14px;
+}
+
+.login-text a {
+    color: #1d624f;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   MOBILE LOGO
+========================================= */
+
+.mobile-logo {
+    display: none;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .register-container {
+        display: block;
+    }
+
+    .register-brand {
+        display: none;
+    }
+
+    .register-form-container {
+        width: 100%;
+
+        min-height: 100vh;
+
+        padding: 30px 20px;
+    }
+
+    .mobile-logo {
+        display: block;
+
+        text-align: center;
+
+        margin-bottom: 30px;
+    }
+
+    .mobile-logo h1 {
+        color: #1d624f;
+        font-size: 32px;
+    }
+
+    .register-form h2 {
+        font-size: 26px;
+    }
+}
+
+
+@media (max-width: 400px) {
+
+    .register-form-container {
+        padding: 25px 15px;
+    }
+
+    .register-form h2 {
+        font-size: 23px;
+    }
+
+    .form-group input {
+        padding: 11px;
+    }
+}

@@ -1,0 +1,678 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HavenHub | Find Your Perfect Stay or Property</title>
+
+    <meta
+        name="description"
+        content="Discover short stays, apartments, houses, commercial spaces and land with HavenHub."
+    >
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+    <header class="main-header">
+        <div class="header-container">
+
+            <a href="index.html" class="logo" aria-label="HavenHub Home">
+                <span class="logo-icon">⌂</span>
+                <span>HavenHub</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="bnb.html" class="nav-link">Short Stays</a>
+                <a href="property.html" class="nav-link">Properties</a>
+                <a href="land.html" class="nav-link">Land</a>
+                <a href="about.html" class="nav-link">About Us</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="login.html" class="login-btn" id="loginLink">
+                    Log In
+                </a>
+
+                <a href="register.html" class="register-btn" id="registerLink">
+                    Sign Up
+                </a>
+
+                <a href="profile.html" class="profile-btn" id="profileLink" hidden>
+                    My Profile
+                </a>
+
+                <a href="list-property.html" class="list-property-btn">
+                    List Your Property
+                </a>
+            </div>
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="hero-content">
+
+                <p class="hero-eyebrow">WELCOME TO HAVENHUB</p>
+
+                <h1>
+                    Find a Place to
+                    <span>Call Your Own.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover comfortable short stays, beautiful homes,
+                    commercial spaces and land in locations you'll love.
+                </p>
+
+                <!-- SEARCH FORM -->
+                <form class="search-form" id="searchForm">
+
+                    <!-- Search input and clear button -->
+                    <div class="search-input-wrapper">
+
+                        <span class="search-icon" aria-hidden="true">
+                            <svg
+                                width="21"
+                                height="21"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="m20 20-4-4"></path>
+                            </svg>
+                        </span>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            name="search"
+                            placeholder="Search apartments, short stays, land..."
+                            autocomplete="off"
+                            aria-label="Search listings"
+                        >
+
+                        <button
+                            type="button"
+                            id="clearSearchButton"
+                            class="search-clear-btn"
+                            aria-label="Clear search"
+                            title="Clear search"
+                            hidden
+                        >
+                            &times;
+                        </button>
+
+                    </div>
+
+                    <!-- Location dropdown -->
+                    <div class="search-location-wrapper">
+
+                        <span class="location-icon" aria-hidden="true">
+                            <svg
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                                <circle cx="12" cy="10" r="2.5"></circle>
+                            </svg>
+                        </span>
+
+                        <select
+                            id="locationFilter"
+                            name="location"
+                            aria-label="Filter by location"
+                        >
+                            <option value="">All Locations</option>
+                            <option value="Nairobi">Nairobi</option>
+                            <option value="Nakuru">Nakuru</option>
+                            <option value="Naivasha">Naivasha</option>
+                            <option value="Eldoret">Eldoret</option>
+                            <option value="Mombasa">Mombasa</option>
+                            <option value="Kisumu">Kisumu</option>
+                        </select>
+
+                    </div>
+
+                    <button type="submit" class="search-btn">
+                        Search
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clearFilters"
+                        class="clear-filters-btn"
+                    >
+                        Clear Filters
+                    </button>
+
+                </form>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             CATEGORIES
+        ========================================== -->
+        <section class="categories-section">
+            <div class="section-container">
+
+                <div class="section-heading">
+                    <p class="section-eyebrow">EXPLORE HAVENHUB</p>
+                    <h2>What Are You Looking For?</h2>
+                    <p>
+                        Find a space that suits your lifestyle and budget.
+                    </p>
+                </div>
+
+                <div class="categories-grid" id="categoryList">
+
+                    <a href="bnb.html" class="category-btn" data-category="bnb">
+                        <span class="category-icon" aria-hidden="true">⌂</span>
+                        <span class="category-title">Short Stays</span>
+                        <span class="category-description">
+                            Find your next comfortable getaway.
+                        </span>
+                    </a>
+
+                    <a href="property.html" class="category-btn" data-category="property">
+                        <span class="category-icon" aria-hidden="true">🏠</span>
+                        <span class="category-title">Properties</span>
+                        <span class="category-description">
+                            Explore houses and apartments.
+                        </span>
+                    </a>
+
+                    <a href="land.html" class="category-btn" data-category="land">
+                        <span class="category-icon" aria-hidden="true">🌿</span>
+                        <span class="category-title">Land</span>
+                        <span class="category-description">
+                            Discover plots and land opportunities.
+                        </span>
+                    </a>
+
+                    <a href="commercial.html" class="category-btn" data-category="commercial">
+                        <span class="category-icon" aria-hidden="true">🏢</span>
+                        <span class="category-title">Commercial</span>
+                        <span class="category-description">
+                            Find offices and business spaces.
+                        </span>
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             FEATURED LISTINGS
+        ========================================== -->
+        <section class="featured-section" id="featuredListings">
+            <div class="section-container">
+
+                <div class="section-heading featured-heading">
+                    <div>
+                        <p class="section-eyebrow">DISCOVER YOUR NEXT SPACE</p>
+                        <h2>Featured Listings</h2>
+                        <p>
+                            Explore some of the spaces available on HavenHub.
+                        </p>
+                    </div>
+
+                    <a href="property.html" class="view-all-link">
+                        View All
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+
+                <div class="listings-grid" id="listingGrid">
+
+                    <!-- LISTING 1: NAIROBI CITY APARTMENT -->
+                    <article
+                        class="listing-card"
+                        data-category="bnb"
+                        data-title="Nairobi City Apartment Luxury Furnished Apartment"
+                        data-location="Nairobi"
+                    >
+                        <a href="details3.html" class="listing-image-link">
+                            <div class="listing-image">
+                                <img
+                                    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900"
+                                    alt="Furnished modern apartment"
+                                    loading="lazy"
+                                >
+                                <span class="listing-badge">Short Stay</span>
+                            </div>
+                        </a>
+
+                        <div class="listing-content">
+                            <p class="listing-location">📍 Nairobi</p>
+
+                            <h3 class="listing-title">
+                                <a href="details3.html">
+                                    Nairobi City Apartment
+                                </a>
+                            </h3>
+
+                            <p class="listing-description">
+                                A modern apartment conveniently located close
+                                to restaurants, shopping and major city routes.
+                            </p>
+
+                            <div class="listing-features">
+                                <span>🛏 1 bed</span>
+                                <span>📶 Wi-Fi</span>
+                            </div>
+
+                            <div class="listing-card-footer">
+                                <div class="listing-price">
+                                    <span>Contact for price</span>
+                                </div>
+
+                                <a href="details3.html" class="view-details-btn">
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- LISTING 2: MODERN FAMILY HOME -->
+                    <article
+                        class="listing-card"
+                        data-category="property"
+                        data-title="Modern Family Home House Property"
+                        data-location="Nairobi"
+                    >
+                        <a href="property-details.html" class="listing-image-link">
+                            <div class="listing-image">
+                                <img
+                                    src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900"
+                                    alt="Modern family home"
+                                    loading="lazy"
+                                >
+                                <span class="listing-badge">Property</span>
+                            </div>
+                        </a>
+
+                        <div class="listing-content">
+                            <p class="listing-location">📍 Nairobi</p>
+
+                            <h3 class="listing-title">
+                                Modern Family Home
+                            </h3>
+
+                            <p class="listing-description">
+                                A beautiful home with modern design and
+                                convenient access to nearby amenities.
+                            </p>
+
+                            <div class="listing-features">
+                                <span>🏡 Residential</span>
+                                <span>🌳 Spacious</span>
+                            </div>
+
+                            <div class="listing-card-footer">
+                                <div class="listing-price">
+                                    <span>Contact for price</span>
+                                </div>
+
+                                <a
+                                    href="property-details.html"
+                                    class="view-details-btn"
+                                >
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- LISTING 3: RESIDENTIAL LAND -->
+                    <article
+                        class="listing-card"
+                        data-category="land"
+                        data-title="Residential Plot Land"
+                        data-location="Nakuru"
+                    >
+                        <a href="land.html" class="listing-image-link">
+                            <div class="listing-image">
+                                <img
+                                    src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900"
+                                    alt="Open green land"
+                                    loading="lazy"
+                                >
+                                <span class="listing-badge">Land</span>
+                            </div>
+                        </a>
+
+                        <div class="listing-content">
+                            <p class="listing-location">📍 Nakuru</p>
+
+                            <h3 class="listing-title">
+                                Residential Plot
+                            </h3>
+
+                            <p class="listing-description">
+                                Explore land with potential for residential
+                                development or future investment.
+                            </p>
+
+                            <div class="listing-features">
+                                <span>🌱 Open Land</span>
+                                <span>📍 Nakuru</span>
+                            </div>
+
+                            <div class="listing-card-footer">
+                                <div class="listing-price">
+                                    <span>Contact for price</span>
+                                </div>
+
+                                <a href="land.html" class="view-details-btn">
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- LISTING 4: COMMERCIAL OFFICE -->
+                    <article
+                        class="listing-card"
+                        data-category="commercial"
+                        data-title="Modern Office Space Commercial Business"
+                        data-location="Nairobi"
+                    >
+                        <a href="commercial.html" class="listing-image-link">
+                            <div class="listing-image">
+                                <img
+                                    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900"
+                                    alt="Modern office workspace"
+                                    loading="lazy"
+                                >
+                                <span class="listing-badge">Commercial</span>
+                            </div>
+                        </a>
+
+                        <div class="listing-content">
+                            <p class="listing-location">📍 Nairobi</p>
+
+                            <h3 class="listing-title">
+                                Modern Office Space
+                            </h3>
+
+                            <p class="listing-description">
+                                A professional workspace for businesses
+                                looking for a modern, accessible location.
+                            </p>
+
+                            <div class="listing-features">
+                                <span>🏢 Office</span>
+                                <span>📍 Nairobi</span>
+                            </div>
+
+                            <div class="listing-card-footer">
+                                <div class="listing-price">
+                                    <span>Contact for price</span>
+                                </div>
+
+                                <a href="commercial.html" class="view-details-btn">
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- LISTING 5: CITY APARTMENT -->
+                    <article
+                        class="listing-card"
+                        data-category="property"
+                        data-title="Stylish City Apartment Apartment Property"
+                        data-location="Nairobi"
+                    >
+                        <a href="property-details.html" class="listing-image-link">
+                            <div class="listing-image">
+                                <img
+                                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900"
+                                    alt="Contemporary apartment interior"
+                                    loading="lazy"
+                                >
+                                <span class="listing-badge">Apartment</span>
+                            </div>
+                        </a>
+
+                        <div class="listing-content">
+                            <p class="listing-location">📍 Nairobi</p>
+
+                            <h3 class="listing-title">
+                                Stylish City Apartment
+                            </h3>
+
+                            <p class="listing-description">
+                                A contemporary living space close to shopping,
+                                dining and everyday conveniences.
+                            </p>
+
+                            <div class="listing-features">
+                                <span>🏠 Apartment</span>
+                                <span>📍 Nairobi</span>
+                            </div>
+
+                            <div class="listing-card-footer">
+                                <div class="listing-price">
+                                    <span>Contact for price</span>
+                                </div>
+
+                                <a
+                                    href="property-details.html"
+                                    class="view-details-btn"
+                                >
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <!-- LISTING 6: COZY WEEKEND GETAWAY -->
+                    <article
+                        class="listing-card"
+                        data-category="bnb"
+                        data-title="Cozy Weekend Getaway Short Stay Rental"
+                        data-location="Naivasha Nakuru"
+                    >
+                        <a href="details2.html" class="listing-image-link">
+                            <div class="listing-image">
+                                <img
+                                    src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=900"
+                                    alt="Cozy weekend getaway"
+                                    loading="lazy"
+                                >
+                                <span class="listing-badge">Popular Stay</span>
+                            </div>
+                        </a>
+
+                        <div class="listing-content">
+                            <p class="listing-location">📍 Naivasha, Nakuru</p>
+
+                            <h3 class="listing-title">
+                                Cozy Weekend Getaway
+                            </h3>
+
+                            <p class="listing-description">
+                                Enjoy a relaxing getaway with a peaceful garden
+                                and comfortable amenities.
+                            </p>
+
+                            <div class="listing-features">
+                                <span>🛏 2 beds</span>
+                                <span>🌿 Garden</span>
+                            </div>
+
+                            <div class="listing-card-footer">
+                                <div class="listing-price">
+                                    <strong>KSh 8,000</strong>
+                                    <span>/ night</span>
+                                </div>
+
+                                <a href="details2.html" class="view-details-btn">
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+
+                <!-- NO RESULTS MESSAGE -->
+                <div class="empty-state" id="emptyState" hidden>
+                    <div class="empty-state-icon" aria-hidden="true">⌕</div>
+
+                    <h3>No listings found</h3>
+
+                    <p>
+                        We couldn't find any listings matching your search.
+                        Try a different keyword or location.
+                    </p>
+
+                    <button
+                        type="button"
+                        id="emptyStateClearFilters"
+                        class="clear-filters-btn"
+                    >
+                        Clear Filters
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================
+             LIST YOUR PROPERTY
+        ========================================== -->
+        <section class="cta-section">
+            <div class="cta-content">
+
+                <p class="section-eyebrow">JOIN HAVENHUB</p>
+
+                <h2>Have a Property to List?</h2>
+
+                <p>
+                    Reach people searching for short stays, homes,
+                    commercial spaces and land.
+                </p>
+
+                <a href="list-property.html" class="cta-btn">
+                    List Your Property
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+    <footer class="main-footer" id="contact">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo footer-logo">
+                    <span class="logo-icon">⌂</span>
+                    <span>HavenHub</span>
+                </a>
+
+                <p>
+                    Helping you find places to stay, live, work and invest.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Explore</h3>
+                <a href="bnb.html">Short Stays</a>
+                <a href="property.html">Properties</a>
+                <a href="land.html">Land</a>
+                <a href="commercial.html">Commercial</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="list-property.html">List Your Property</a>
+                            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                &copy; <span id="currentYear"></span> HavenHub.
+                All rights reserved.
+            </p>
+
+            <p>Find your place. Feel at home.</p>
+        </div>
+
+    </footer>
+
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

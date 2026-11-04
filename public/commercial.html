@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Find commercial properties, offices and business spaces on HavenHub."
+    >
+
+    <title>Commercial & Offices | HavenHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="commercial.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <nav class="navbar container">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">⌂</span>
+            HavenHub
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
+
+        <!-- AUTH BUTTONS -->
+        <div class="auth-buttons">
+
+            <a
+                href="login.html"
+                class="login-btn"
+                id="loginLink"
+            >
+                Login
+            </a>
+
+            <a
+                href="register.html"
+                class="register-btn"
+                id="registerLink"
+            >
+                Register
+            </a>
+
+            <a
+                href="profile.html"
+                class="profile-btn"
+                id="profileLink"
+                style="display:none;"
+            >
+                Profile
+            </a>
+
+        </div>
+
+        <!-- NAVIGATION -->
+        <div class="nav-links" id="navLinks">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="commercial.html" class="active">
+                Commercial
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="commercial-hero">
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <span class="eyebrow">
+                HAVENHUB COMMERCIAL
+            </span>
+
+            <h1>
+                Find the right space
+                for your business.
+            </h1>
+
+            <p>
+                Discover offices, shops, commercial buildings
+                and business spaces in prime locations across Kenya.
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH -->
+        <form class="search-box" id="searchForm">
+
+            <div class="search-field">
+
+                <label for="searchInput">
+                    Where
+                </label>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search location or property"
+                >
+
+            </div>
+
+
+            <div class="search-field">
+
+                <label for="priceFilter">
+                    Maximum price
+                </label>
+
+                <select id="priceFilter">
+
+                    <option value="all">
+                        Any price
+                    </option>
+
+                    <option value="50000">
+                        Up to KSh 50,000
+                    </option>
+
+                    <option value="100000">
+                        Up to KSh 100,000
+                    </option>
+
+                    <option value="150000">
+                        Up to KSh 150,000
+                    </option>
+
+                    <option value="250000">
+                        Up to KSh 250,000
+                    </option>
+
+                    <option value="500000">
+                        Up to KSh 500,000
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="search-btn"
+            >
+                Search
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     MAIN CONTENT
+===================================================== -->
+
+<main class="container main-content">
+
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading">
+
+        <div>
+
+            <span class="section-label">
+                EXPLORE COMMERCIAL SPACES
+            </span>
+
+            <h2>
+                Commercial properties available
+            </h2>
+
+            <p>
+                Find offices, shops and business spaces
+                suitable for your next venture.
+            </p>
+
+        </div>
+
+
+        <div
+            class="results-count"
+            id="resultsCount"
+        >
+            4 listings
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         FILTERS
+    ================================================== -->
+
+    <section class="filters">
+
+        <button
+            class="filter-btn active"
+            data-location="all"
+        >
+            All
+        </button>
+
+        <button
+            class="filter-btn"
+            data-location="westlands"
+        >
+            Westlands
+        </button>
+
+        <button
+            class="filter-btn"
+            data-location="kilimani"
+        >
+            Kilimani
+        </button>
+
+        <button
+            class="filter-btn"
+            data-location="nairobi"
+        >
+            Nairobi
+        </button>
+
+        <button
+            class="filter-btn"
+            data-location="mombasa"
+        >
+            Mombasa
+        </button>
+
+
+        <!-- PROPERTY TYPE -->
+
+        <select
+            id="typeFilter"
+            class="filter-select"
+        >
+
+            <option value="all">
+                All property types
+            </option>
+
+            <option value="office">
+                Offices
+            </option>
+
+            <option value="shop">
+                Shops
+            </option>
+
+            <option value="commercial building">
+                Commercial Buildings
+            </option>
+
+        </select>
+
+
+        <button
+            class="clear-btn"
+            id="clearFilters"
+        >
+            Clear filters
+        </button>
+
+    </section>
+
+
+    <!-- =================================================
+         COMMERCIAL LISTINGS
+    ================================================== -->
+
+    <section
+        class="commercial-grid"
+        id="commercialGrid"
+    >
+
+
+        <!-- LISTING 1 -->
+
+        <article
+            class="commercial-card"
+            data-location="westlands nairobi"
+            data-price="120000"
+            data-type="office"
+            data-title="modern office space"
+        >
+
+            <div class="image-wrapper">
+
+                <img
+                    src="images/commercial1.jpg"
+                    alt="Modern office space in Westlands"
+                    onerror="this.src='https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80'"
+                >
+
+                <span class="featured-badge">
+                    Featured
+                </span>
+
+                <button
+                    class="favorite-btn"
+                    aria-label="Save Modern Office Space"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="commercial-info">
+
+                <div class="location">
+                    Westlands, Nairobi
+                </div>
+
+                <h3>
+                    Modern Office Space
+                </h3>
+
+                <p class="description">
+                    A modern and professional office space
+                    suitable for startups, companies and
+                    growing businesses.
+                </p>
+
+                <div class="amenities">
+
+                    <span>
+                        📐 1,200 sq ft
+                    </span>
+
+                    <span>
+                        🚗 Parking
+                    </span>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <div class="price">
+
+                        <strong>
+                            KSh 120K
+                        </strong>
+
+                        <span>
+                            / month
+                        </span>
+
+                    </div>
+
+
+                    <a
+                        href="commercial-details.html?id=1"
+                        class="details-btn"
+                    >
+                        View Details
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- LISTING 2 -->
+
+        <article
+            class="commercial-card"
+            data-location="kilimani nairobi"
+            data-price="85000"
+            data-type="office"
+            data-title="executive office suite"
+        >
+
+            <div class="image-wrapper">
+
+                <img
+                    src="images/commercial2.jpg"
+                    alt="Executive office suite in Kilimani"
+                    onerror="this.src='https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80'"
+                >
+
+                <button
+                    class="favorite-btn"
+                    aria-label="Save Executive Office Suite"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="commercial-info">
+
+                <div class="location">
+                    Kilimani, Nairobi
+                </div>
+
+                <h3>
+                    Executive Office Suite
+                </h3>
+
+                <p class="description">
+                    A well-finished office suite in a
+                    convenient business location with
+                    excellent accessibility.
+                </p>
+
+                <div class="amenities">
+
+                    <span>
+                        📐 850 sq ft
+                    </span>
+
+                    <span>
+                        🛗 Lift access
+                    </span>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <div class="price">
+
+                        <strong>
+                            KSh 85K
+                        </strong>
+
+                        <span>
+                            / month
+                        </span>
+
+                    </div>
+
+
+                    <a
+                        href="commercial-details.html?id=2"
+                        class="details-btn"
+                    >
+                        View Details
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- LISTING 3 -->
+
+        <article
+            class="commercial-card"
+            data-location="nairobi nairobi cbd"
+            data-price="250000"
+            data-type="commercial building"
+            data-title="commercial building"
+        >
+
+            <div class="image-wrapper">
+
+                <img
+                    src="images/commercial3.jpg"
+                    alt="Commercial building in Nairobi"
+                    onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80'"
+                >
+
+                <button
+                    class="favorite-btn"
+                    aria-label="Save Commercial Building"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="commercial-info">
+
+                <div class="location">
+                    Nairobi CBD
+                </div>
+
+                <h3>
+                    Commercial Building
+                </h3>
+
+                <p class="description">
+                    A strategically located commercial
+                    property suitable for offices,
+                    retail and other businesses.
+                </p>
+
+                <div class="amenities">
+
+                    <span>
+                        📐 3,500 sq ft
+                    </span>
+
+                    <span>
+                        🚗 Parking
+                    </span>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <div class="price">
+
+                        <strong>
+                            KSh 250K
+                        </strong>
+
+                        <span>
+                            / month
+                        </span>
+
+                    </div>
+
+
+                    <a
+                        href="commercial-details.html?id=3"
+                        class="details-btn"
+                    >
+                        View Details
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- LISTING 4 -->
+
+        <article
+            class="commercial-card"
+            data-location="mombasa"
+            data-price="150000"
+            data-type="shop"
+            data-title="retail shop space"
+        >
+
+            <div class="image-wrapper">
+
+                <img
+                    src="images/commercial4.jpg"
+                    alt="Retail shop space in Mombasa"
+                    onerror="this.src='https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80'"
+                >
+
+                <button
+                    class="favorite-btn"
+                    aria-label="Save Retail Shop Space"
+                >
+                    ♡
+                </button>
+
+            </div>
+
+
+            <div class="commercial-info">
+
+                <div class="location">
+                    Mombasa
+                </div>
+
+                <h3>
+                    Retail Shop Space
+                </h3>
+
+                <p class="description">
+                    A spacious commercial shop in a
+                    busy location suitable for retail
+                    and customer-facing businesses.
+                </p>
+
+                <div class="amenities">
+
+                    <span>
+                        📐 1,500 sq ft
+                    </span>
+
+                    <span>
+                        🚪 Ground floor
+                    </span>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <div class="price">
+
+                        <strong>
+                            KSh 150K
+                        </strong>
+
+                        <span>
+                            / month
+                        </span>
+
+                    </div>
+
+
+                    <a
+                        href="commercial-details.html?id=4"
+                        class="details-btn"
+                    >
+                        View Details
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- EMPTY STATE -->
+
+    <section
+        class="empty-state"
+        id="emptyState"
+        hidden
+    >
+
+        <div class="empty-icon">
+            🏢
+        </div>
+
+        <h3>
+            No commercial properties found
+        </h3>
+
+        <p>
+            Try changing your search or removing
+            some filters.
+        </p>
+
+        <button
+            class="clear-empty-btn"
+            id="clearEmpty"
+        >
+            Show all commercial spaces
+        </button>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <div class="container footer-content">
+
+        <div>
+
+            <a
+                href="index.html"
+                class="footer-logo"
+            >
+                <span>⌂</span>
+                HavenHub
+            </a>
+
+            <p>
+                Find the right space for your business.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="commercial.html">
+                Commercial
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+        © 2026 HavenHub. All rights reserved.
+    </div>
+
+</footer>
+
+
+<script src="commercial.js"></script>
+
+</body>
+</html>

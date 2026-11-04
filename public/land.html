@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Find land for sale on HavenHub across Kenya.">
+
+    <title>Land | HavenHub</title>
+
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+          href="land.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="header">
+
+    <nav class="navbar container">
+
+
+        <!-- LOGO -->
+
+        <a href="index.html"
+           class="logo">
+
+            <span class="logo-icon">
+                ⌂
+            </span>
+
+            HavenHub
+
+        </a>
+
+
+        <!-- MOBILE MENU -->
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false">
+
+            ☰
+
+        </button>
+
+
+        <!-- AUTH -->
+
+        <div class="auth-buttons">
+
+            <a href="login.html"
+               class="login-btn"
+               id="loginLink">
+
+                Login
+
+            </a>
+
+
+            <a href="register.html"
+               class="register-btn"
+               id="registerLink">
+
+                Register
+
+            </a>
+
+
+            <a href="profile.html"
+               class="profile-btn"
+               id="profileLink"
+               style="display:none;">
+
+                Profile
+
+            </a>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="nav-links"
+             id="navLinks">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="land.html"
+               class="active">
+
+                Land
+
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="land-hero">
+
+    <div class="container hero-content">
+
+
+        <div class="hero-text">
+
+            <span class="eyebrow">
+                HAVENHUB LAND
+            </span>
+
+
+            <h1>
+                Find the right piece
+                of land for your future.
+            </h1>
+
+
+            <p>
+                Explore residential, agricultural
+                and investment land available
+                across Kenya.
+            </p>
+
+        </div>
+
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+
+            <div class="search-field">
+
+                <label for="searchInput">
+                    Search
+                </label>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Location, land type...">
+
+            </div>
+
+
+            <div class="search-field">
+
+                <label for="priceFilter">
+                    Maximum price
+                </label>
+
+                <select id="priceFilter">
+
+                    <option value="all">
+                        Any price
+                    </option>
+
+                    <option value="1000000">
+                        Up to KSh 1M
+                    </option>
+
+                    <option value="3000000">
+                        Up to KSh 3M
+                    </option>
+
+                    <option value="5000000">
+                        Up to KSh 5M
+                    </option>
+
+                    <option value="10000000">
+                        Up to KSh 10M
+                    </option>
+
+                    <option value="20000000">
+                        Up to KSh 20M
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="searchBtn"
+                class="search-btn">
+
+                Search
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="container main-content">
+
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading">
+
+        <div>
+
+            <span class="section-label">
+                EXPLORE LAND
+            </span>
+
+
+            <h2>
+                Land available on HavenHub
+            </h2>
+
+
+            <p>
+                Find land for building,
+                farming, investment and
+                future development.
+            </p>
+
+        </div>
+
+
+        <div class="results-count"
+             id="resultsCount">
+
+            4 Land Listings
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         FILTERS
+    ================================================== -->
+
+    <section class="filters">
+
+
+        <!-- LOCATION -->
+
+        <button
+            class="filter-btn active"
+            data-location="all">
+
+            All
+
+        </button>
+
+
+        <button
+            class="filter-btn"
+            data-location="juja">
+
+            Juja
+
+        </button>
+
+
+        <button
+            class="filter-btn"
+            data-location="kitengela">
+
+            Kitengela
+
+        </button>
+
+
+        <button
+            class="filter-btn"
+            data-location="naivasha">
+
+            Naivasha
+
+        </button>
+
+
+        <button
+            class="filter-btn"
+            data-location="nairobi">
+
+            Nairobi
+
+        </button>
+
+
+        <!-- LAND TYPE -->
+
+        <select
+            class="land-type-filter"
+            id="landTypeFilter">
+
+            <option value="all">
+                All land types
+            </option>
+
+            <option value="residential">
+                Residential
+            </option>
+
+            <option value="agricultural">
+                Agricultural
+            </option>
+
+            <option value="commercial">
+                Commercial
+            </option>
+
+        </select>
+
+
+        <!-- SIZE -->
+
+        <select
+            class="land-size-filter"
+            id="landSizeFilter">
+
+            <option value="all">
+                Any size
+            </option>
+
+            <option value="5000">
+                Up to 5,000 sq ft
+            </option>
+
+            <option value="10000">
+                Up to 10,000 sq ft
+            </option>
+
+            <option value="43560">
+                Up to 1 acre
+            </option>
+
+        </select>
+
+
+        <button
+            class="clear-btn"
+            id="clearFilters">
+
+            Clear filters
+
+        </button>
+
+    </section>
+
+
+
+    <!-- =================================================
+         LAND GRID
+    ================================================== -->
+
+    <section
+        class="land-grid"
+        id="landGrid">
+
+
+        <!-- =================================================
+             LAND 1
+        ================================================== -->
+
+        <article
+            class="land-card"
+            data-location="juja kiambu"
+            data-price="2800000"
+            data-type="residential"
+            data-size="5000"
+            data-title="residential plot">
+
+
+            <div class="image-wrapper">
+
+                <img
+                    src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85"
+                    alt="Residential land in Juja">
+
+
+                <span class="land-badge">
+                    For Sale
+                </span>
+
+
+                <button
+                    class="favorite-btn"
+                    aria-label="Save Residential Plot">
+
+                    ♡
+
+                </button>
+
+            </div>
+
+
+            <div class="land-info">
+
+
+                <div class="location">
+                    📍 Juja, Kiambu
+                </div>
+
+
+                <h3>
+                    Residential Plot
+                </h3>
+
+
+                <p class="description">
+                    A well-positioned residential
+                    plot suitable for building
+                    a family home.
+                </p>
+
+
+                <div class="land-details">
+
+                    <span>
+                        📐 50 × 100 ft
+                    </span>
+
+                    <span>
+                        📄 Title deed
+                    </span>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <div class="price">
+
+                        <strong>
+                            KSh 2.8M
+                        </strong>
+
+                    </div>
+
+
+                    <a
+                        href="land-details.html?id=1"
+                        class="details-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- =================================================
+             LAND 2
+        ================================================== -->
+
+        <article
+            class="land-card"
+            data-location="kitengela kajiado"
+            data-price="3500000"
+            data-type="residential"
+            data-size="5000"
+            data-title="kitengela residential plot">
+
+
+            <div class="image-wrapper">
+
+                <img
+                    src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85"
+                    alt="Residential land in Kitengela">
+
+
+                <span class="land-badge">
+                    For Sale
+                </span>
+
+
+                <button
+                    class="favorite-btn"
+                    aria-label="Save Kitengela Residential Plot">
+
+                    ♡
+
+                </button>
+
+            </div>
+
+
+            <div class="land-info">
+
+
+                <div class="location">
+                    📍 Kitengela, Kajiado
+                </div>
+
+
+                <h3>
+                    Kitengela Residential Plot
+                </h3>
+
+
+                <p class="description">
+                    A residential plot in a
+                    developing area with access
+                    to nearby roads and amenities.
+                </p>
+
+
+                <div class="land-details">
+
+                    <span>
+                        📐 50 × 100 ft
+                    </span>
+
+                    <span>
+                        🛣 Road access
+                    </span>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <div class="price">
+
+                        <strong>
+                            KSh 3.5M
+                        </strong>
+
+                    </div>
+
+
+                    <a
+                        href="land-details.html?id=2"
+                        class="details-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- =================================================
+             LAND 3
+        ================================================== -->
+
+        <article
+            class="land-card"
+            data-location="naivasha nakuru"
+            data-price="5500000"
+            data-type="agricultural"
+            data-size="43560"
+            data-title="naivasha agricultural land">
+
+
+            <div class="image-wrapper">
+
+                <img
+                    src="https://images.unsplash.com/photo-1500076656116-558758c991c1?auto=format&fit=crop&w=900&q=85"
+                    alt="Agricultural land in Naivasha">
+
+
+                <span class="land-badge">
+                    Agricultural
+                </span>
+
+
+                <button
+                    class="favorite-btn"
+                    aria-label="Save Naivasha Agricultural Land">
+
+                    ♡
+
+                </button>
+
+            </div>
+
+
+            <div class="land-info">
+
+
+                <div class="location">
+                    📍 Naivasha, Nakuru
+                </div>
+
+
+                <h3>
+                    Naivasha Agricultural Land
+                </h3>
+
+
+                <p class="description">
+                    Spacious agricultural land
+                    suitable for farming and
+                    long-term investment.
+                </p>
+
+
+                <div class="land-details">
+
+                    <span>
+                        📐 1 Acre
+                    </span>
+
+                    <span>
+                        💧 Water nearby
+                    </span>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <div class="price">
+
+                        <strong>
+                            KSh 5.5M
+                        </strong>
+
+                    </div>
+
+
+                    <a
+                        href="land-details.html?id=3"
+                        class="details-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- =================================================
+             LAND 4
+        ================================================== -->
+
+        <article
+            class="land-card"
+            data-location="nairobi"
+            data-price="15000000"
+            data-type="commercial"
+            data-size="10000"
+            data-title="commercial development plot">
+
+
+            <div class="image-wrapper">
+
+                <img
+                    src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=900&q=85"
+                    alt="Commercial development land">
+
+
+                <span class="land-badge commercial">
+                    Commercial
+                </span>
+
+
+                <button
+                    class="favorite-btn"
+                    aria-label="Save Commercial Development Plot">
+
+                    ♡
+
+                </button>
+
+            </div>
+
+
+            <div class="land-info">
+
+
+                <div class="location">
+                    📍 Nairobi
+                </div>
+
+
+                <h3>
+                    Commercial Development Plot
+                </h3>
+
+
+                <p class="description">
+                    Strategically located land
+                    suitable for commercial
+                    development and investment.
+                </p>
+
+
+                <div class="land-details">
+
+                    <span>
+                        📐 10,000 sq ft
+                    </span>
+
+                    <span>
+                        🛣 Main road access
+                    </span>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <div class="price">
+
+                        <strong>
+                            KSh 15M
+                        </strong>
+
+                    </div>
+
+
+                    <a
+                        href="land-details.html?id=4"
+                        class="details-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         EMPTY STATE
+    ================================================== -->
+
+    <section
+        class="empty-state"
+        id="emptyState"
+        hidden>
+
+
+        <div class="empty-icon">
+            ⌂
+        </div>
+
+
+        <h3>
+            No land listings found
+        </h3>
+
+
+        <p>
+            Try changing your search
+            or removing some filters.
+        </p>
+
+
+        <button
+            class="clear-empty-btn"
+            id="clearEmpty">
+
+            Show all land
+
+        </button>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+
+    <div class="container footer-content">
+
+
+        <div>
+
+            <a
+                href="index.html"
+                class="footer-logo">
+
+                <span>
+                    ⌂
+                </span>
+
+                HavenHub
+
+            </a>
+
+
+            <p>
+                Find the right place for your future.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="land.html">
+                Land
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 HavenHub. All rights reserved.
+
+    </div>
+
+</footer>
+
+
+
+<script src="land.js"></script>
+
+</body>
+
+</html>

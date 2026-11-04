@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>List Your Property | HavenHub</title>
+
+    <link rel="stylesheet" href="list-property.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="index.html" class="logo">
+            Haven<span>Hub</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle">
+            ☰
+        </button>
+
+        <nav id="navMenu">
+
+            <a href="index.html">Home</a>
+
+            <a href="index.html#explore">Explore</a>
+
+            <a href="index.html#categories">Categories</a>
+
+            <a href="about.html">About</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="list-property.html"
+               class="list-btn active">
+                List Your Property
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="page-hero">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            FOR PROPERTY OWNERS
+        </span>
+
+        <h1>
+            List Your Property
+        </h1>
+
+        <p>
+            Have a BnB, home, property or piece of land?
+            List it on HavenHub and connect with people
+            looking for their next place.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="listing-section">
+
+    <div class="listing-container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="listing-info">
+
+            <span class="section-label">
+                GET STARTED
+            </span>
+
+            <h2>
+                Tell us about your property
+            </h2>
+
+            <p>
+                Complete the form and provide accurate
+                information about the property you want
+                to advertise.
+            </p>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    ✓
+                </div>
+
+                <div>
+                    <h3>
+                        Accurate information
+                    </h3>
+
+                    <p>
+                        Make sure the price, location and
+                        property details are correct.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    ✓
+                </div>
+
+                <div>
+                    <h3>
+                        Quality listings
+                    </h3>
+
+                    <p>
+                        Clear descriptions and good photos
+                        help people understand your property.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    ✓
+                </div>
+
+                <div>
+                    <h3>
+                        Easy communication
+                    </h3>
+
+                    <p>
+                        Provide a valid phone number and
+                        email so interested people can reach you.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="notice">
+
+                <strong>Important</strong>
+
+                <p>
+                    HavenHub does not automatically guarantee
+                    ownership, availability or accuracy of
+                    information submitted by advertisers.
+                    Always provide truthful property information.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE FORM -->
+
+        <div class="form-card">
+
+            <form id="propertyForm">
+
+
+                <!-- PROPERTY TYPE -->
+
+                <div class="form-section">
+
+                    <h3>
+                        Property Information
+                    </h3>
+
+                    <div class="form-group">
+
+                        <label for="propertyType">
+                            What are you listing?
+                            <span>*</span>
+                        </label>
+
+                        <select id="propertyType"
+                                name="propertyType"
+                                required>
+
+                            <option value="">
+                                Select listing type
+                            </option>
+
+                            <option value="BnB">
+                                BnB / Short Stay
+                            </option>
+
+                            <option value="Property">
+                                Home / Property
+                            </option>
+
+                            <option value="Land">
+                                Land
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="title">
+                            Property Title
+                            <span>*</span>
+                        </label>
+
+                        <input type="text"
+                               id="title"
+                               name="title"
+                               placeholder="e.g. Cozy 2 Bedroom Apartment"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="location">
+                                Location
+                                <span>*</span>
+                            </label>
+
+                            <input type="text"
+                                   id="location"
+                                   name="location"
+                                   placeholder="e.g. Naivasha, Nakuru"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="price">
+                                Price
+                                <span>*</span>
+                            </label>
+
+                            <input type="text"
+                                   id="price"
+                                   name="price"
+                                   placeholder="e.g. KSh 5,000"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="description">
+                            Description
+                            <span>*</span>
+                        </label>
+
+                        <textarea id="description"
+                                  name="description"
+                                  rows="5"
+                                  placeholder="Describe your property, its location, features and what makes it attractive..."
+                                  required></textarea>
+
+                    </div>
+
+
+                    <!-- EXTRA PROPERTY DETAILS -->
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="bedrooms">
+                                Bedrooms
+                            </label>
+
+                            <input type="number"
+                                   id="bedrooms"
+                                   name="bedrooms"
+                                   min="0"
+                                   placeholder="e.g. 2">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="bathrooms">
+                                Bathrooms
+                            </label>
+
+                            <input type="number"
+                                   id="bathrooms"
+                                   name="bathrooms"
+                                   min="0"
+                                   placeholder="e.g. 2">
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="amenities">
+                            Amenities / Features
+                        </label>
+
+                        <input type="text"
+                               id="amenities"
+                               name="amenities"
+                               placeholder="e.g. WiFi, Parking, Security, Swimming Pool">
+
+                    </div>
+
+                </div>
+
+
+                <!-- OWNER INFORMATION -->
+
+                <div class="form-section">
+
+                    <h3>
+                        Your Contact Information
+                    </h3>
+
+
+                    <div class="form-group">
+
+                        <label for="ownerName">
+                            Full Name
+                            <span>*</span>
+                        </label>
+
+                        <input type="text"
+                               id="ownerName"
+                               name="ownerName"
+                               placeholder="Your full name"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="ownerEmail">
+                                Email
+                                <span>*</span>
+                            </label>
+
+                            <input type="email"
+                                   id="ownerEmail"
+                                   name="ownerEmail"
+                                   placeholder="you@example.com"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="ownerPhone">
+                                Phone Number
+                                <span>*</span>
+                            </label>
+
+                            <input type="tel"
+                                   id="ownerPhone"
+                                   name="ownerPhone"
+                                   placeholder="07XXXXXXXX"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="additionalInfo">
+                            Additional Information
+                        </label>
+
+                        <textarea id="additionalInfo"
+                                  name="additionalInfo"
+                                  rows="4"
+                                  placeholder="Anything else you would like us to know?"></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AGREEMENT -->
+
+                <div class="agreement">
+
+                    <input type="checkbox"
+                           id="agreement"
+                           required>
+
+                    <label for="agreement">
+                        I confirm that the information provided
+                        is accurate and that I have permission to
+                        advertise this property.
+                    </label>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+
+                <button type="submit"
+                        class="submit-btn"
+                        id="submitBtn">
+
+                    Submit Property
+
+                </button>
+
+
+                <!-- STATUS -->
+
+                <div id="formMessage"
+                     class="form-message">
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div>
+
+            <a href="index.html"
+               class="logo footer-logo">
+
+                Haven<span>Hub</span>
+
+            </a>
+
+            <p>
+                Find places to stay, homes, properties
+                and land in one convenient place.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h4>
+                Quick Links
+            </h4>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+            <a href="list-property.html">
+                List Your Property
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © <span id="year"></span> HavenHub.
+            All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="list-property.js"></script>
+
+</body>
+</html>
+

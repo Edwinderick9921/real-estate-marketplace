@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Short Stay Rentals | HavenHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="bnb.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⌂</span>
+                HavenHub
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <div class="auth-buttons">
+                <a href="login.html" class="login-btn" id="loginLink">
+                    Login
+                </a>
+
+                <a href="register.html" class="register-btn" id="registerLink">
+                    Register
+                </a>
+
+                <a
+                    href="profile.html"
+                    class="profile-btn"
+                    id="profileLink"
+                    style="display: none;"
+                >
+                    Profile
+                </a>
+            </div>
+
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+
+                <a href="bnb.html" class="active">
+                    Short Stay Rentals
+                </a>
+
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="bnb-hero">
+        <div class="hero-overlay"></div>
+
+        <div class="container hero-content">
+            <div class="hero-text">
+
+                <span class="eyebrow">
+                    HAVENHUB SHORT STAY RENTALS
+                </span>
+
+                <h1>
+                    Find a place that
+                    feels like home.
+                </h1>
+
+                <p>
+                    Discover comfortable short stay rentals, apartments
+                    and holiday stays in beautiful destinations across Kenya.
+                </p>
+
+            </div>
+
+            <!-- SEARCH -->
+            <div class="search-box">
+
+                <div class="search-field">
+                    <label for="searchInput">Where</label>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search location or rental"
+                    >
+                </div>
+
+                <div class="search-field">
+                    <label for="priceFilter">Price</label>
+
+                    <select id="priceFilter">
+                        <option value="all">Any price</option>
+                        <option value="5000">Up to KSh 5,000</option>
+                        <option value="8000">Up to KSh 8,000</option>
+                        <option value="12000">Up to KSh 12,000</option>
+                        <option value="15000">Up to KSh 15,000</option>
+                    </select>
+                </div>
+
+                <button type="button" id="searchBtn" class="search-btn">
+                    Search
+                </button>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="container main-content">
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+            <div>
+                <span class="section-label">EXPLORE STAYS</span>
+
+                <h2>
+                    Short Stay Rentals on HavenHub
+                </h2>
+
+                <p>
+                    Find a comfortable place for a weekend getaway,
+                    business trip or extended stay.
+                </p>
+            </div>
+
+            <div class="results-count" id="resultsCount">
+                3 rentals
+            </div>
+        </section>
+
+        <!-- LOCATION FILTERS -->
+        <section class="filters">
+            <button class="filter-btn active" data-location="all">
+                All
+            </button>
+
+            <button class="filter-btn" data-location="naivasha">
+                Naivasha
+            </button>
+
+            <button class="filter-btn" data-location="nairobi">
+                Nairobi
+            </button>
+
+            <button class="filter-btn" data-location="mombasa">
+                Mombasa
+            </button>
+
+            <button class="clear-btn" id="clearFilters">
+                Clear filters
+            </button>
+        </section>
+
+        <!-- RENTAL LISTINGS -->
+        <section class="bnb-grid" id="bnbGrid">
+
+            <!-- RENTAL 1 -->
+            <article
+                class="bnb-card"
+                data-location="naivasha nakuru"
+                data-price="8000"
+                data-title="cozy weekend getaway"
+            >
+                <div class="image-wrapper">
+                    <img
+                        src="images/bnb1.jpg"
+                        alt="Cozy Weekend Getaway"
+                        onerror="this.src='https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80'"
+                    >
+
+                    <span class="featured-badge">Featured</span>
+
+                    <button
+                        class="favorite-btn"
+                        aria-label="Save Cozy Weekend Getaway"
+                    >
+                        ♡
+                    </button>
+                </div>
+
+                <div class="bnb-info">
+                    <div class="location">Naivasha, Nakuru</div>
+
+                    <h3>Cozy Weekend Getaway</h3>
+
+                    <p class="description">
+                        A comfortable getaway surrounded by a peaceful
+                        environment, perfect for a relaxing weekend.
+                    </p>
+
+                    <div class="amenities">
+                        <span>🛏 2 beds</span>
+                        <span>🌿 Garden</span>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="price">
+                            <strong>KSh 8,000</strong>
+                            <span>/ night</span>
+                        </div>
+
+                        <a href="details2.html" class="details-btn">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- RENTAL 2 -->
+            <article
+                class="bnb-card"
+                data-location="nairobi"
+                data-price="5000"
+                data-title="nairobi city apartment"
+            >
+                <div class="image-wrapper">
+                    <img
+                        src="images/bnb2.jpg"
+                        alt="Nairobi City Apartment"
+                        onerror="this.src='https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80'"
+                    >
+
+                    <button
+                        class="favorite-btn"
+                        aria-label="Save Nairobi City Apartment"
+                    >
+                        ♡
+                    </button>
+                </div>
+
+                <div class="bnb-info">
+                    <div class="location">Nairobi</div>
+
+                    <h3>Nairobi City Apartment</h3>
+
+                    <p class="description">
+                        A modern apartment conveniently located close
+                        to restaurants, shopping and major city routes.
+                    </p>
+
+                    <div class="amenities">
+                        <span>🛏 1 bed</span>
+                        <span>📶 Wi-Fi</span>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="price">
+                            <strong>KSh 5,000</strong>
+                            <span>/ night</span>
+                        </div>
+
+                        <a
+                            href="details3.html"
+                            class="details-btn"
+                        >
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- RENTAL 3 -->
+            <article
+                class="bnb-card"
+                data-location="mombasa"
+                data-price="12000"
+                data-title="mombasa beach retreat"
+            >
+                <div class="image-wrapper">
+                    <img
+                        src="images/bnb3.jpg"
+                        alt="Mombasa Beach Retreat"
+                        onerror="this.src='https://images.unsplash.com/photo-1505881502353-a1986add3762?auto=format&fit=crop&w=900&q=80'"
+                    >
+
+                    <button
+                        class="favorite-btn"
+                        aria-label="Save Mombasa Beach Retreat"
+                    >
+                        ♡
+                    </button>
+                </div>
+
+                <div class="bnb-info">
+                    <div class="location">Mombasa</div>
+
+                    <h3>Mombasa Beach Retreat</h3>
+
+                    <p class="description">
+                        Relax in a beautiful coastal stay with easy
+                        access to the beach and nearby attractions.
+                    </p>
+
+                    <div class="amenities">
+                        <span>🛏 2 beds</span>
+                        <span>🏖 Beach access</span>
+                    </div>
+
+                    <div class="card-footer">
+                        <div class="price">
+                            <strong>KSh 12,000</strong>
+                            <span>/ night</span>
+                        </div>
+
+                        <a
+                            href="bnb-details.html?id=3"
+                            class="details-btn"
+                        >
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- EMPTY STATE -->
+        <section class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon">⌂</div>
+
+            <h3>No rentals found</h3>
+
+            <p>
+                Try changing your search or removing some filters.
+            </p>
+
+            <button class="clear-empty-btn" id="clearEmpty">
+                Show all rentals
+            </button>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div>
+                <a href="index.html" class="footer-logo">
+                    <span>⌂</span>
+                    HavenHub
+                </a>
+
+                <p>Find your next place to stay.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="bnb.html">Short Stay Rentals</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 HavenHub. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="bnb.js"></script>
+
+</body>
+</html>
+```

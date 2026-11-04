@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Find houses and apartments for sale or rent on HavenHub.">
+
+    <title>Properties | HavenHub</title>
+
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+
+    <!-- Property CSS -->
+
+    <link rel="stylesheet"
+          href="property.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="header">
+
+    <nav class="navbar container">
+
+
+        <!-- LOGO -->
+
+        <a href="index.html"
+           class="logo">
+
+            <span class="logo-icon">
+                ⌂
+            </span>
+
+            HavenHub
+
+        </a>
+
+
+        <!-- MOBILE MENU -->
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-expanded="false">
+
+            ☰
+
+        </button>
+
+
+        <!-- AUTH BUTTONS -->
+
+        <div class="auth-buttons">
+
+            <a href="login.html"
+               class="login-btn"
+               id="loginLink">
+
+                Login
+
+            </a>
+
+
+            <a href="register.html"
+               class="register-btn"
+               id="registerLink">
+
+                Register
+
+            </a>
+
+
+            <a href="profile.html"
+               class="profile-btn"
+               id="profileLink"
+               style="display:none;">
+
+                Profile
+
+            </a>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <div class="nav-links"
+             id="navLinks">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="property.html"
+               class="active">
+
+                Properties
+
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="property-hero">
+
+    <div class="container hero-content">
+
+
+        <div class="hero-text">
+
+            <span class="eyebrow">
+                HAVENHUB PROPERTIES
+            </span>
+
+
+            <h1>
+                Find a property
+                you'll love to call home.
+            </h1>
+
+
+            <p>
+                Explore houses and apartments
+                available for sale or rent
+                across Kenya.
+            </p>
+
+        </div>
+
+
+
+        <!-- SEARCH BOX -->
+
+        <div class="search-box">
+
+
+            <!-- SEARCH -->
+
+            <div class="search-field">
+
+                <label for="searchInput">
+                    What are you looking for?
+                </label>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="House, apartment, etc.">
+
+            </div>
+
+
+            <!-- PRICE -->
+
+            <div class="search-field">
+
+                <label for="priceFilter">
+                    Price
+                </label>
+
+                <select id="priceFilter">
+
+                    <option value="all">
+                        Any price
+                    </option>
+
+                    <option value="50000">
+                        Up to KSh 50,000
+                    </option>
+
+                    <option value="100000">
+                        Up to KSh 100,000
+                    </option>
+
+                    <option value="5000000">
+                        Up to KSh 5M
+                    </option>
+
+                    <option value="10000000">
+                        Up to KSh 10M
+                    </option>
+
+                    <option value="20000000">
+                        Up to KSh 20M
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="search-btn"
+                id="searchBtn">
+
+                Search
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="container main-content">
+
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading">
+
+        <div>
+
+            <span class="section-label">
+                EXPLORE PROPERTIES
+            </span>
+
+
+            <h2>
+                Properties available on HavenHub
+            </h2>
+
+
+            <p>
+                Find houses and apartments
+                that fit your lifestyle,
+                location and budget.
+            </p>
+
+        </div>
+
+
+        <div class="results-count"
+             id="resultsCount">
+
+            4 Properties
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         FILTERS
+    ================================================== -->
+
+    <section class="filters">
+
+
+        <!-- LOCATION -->
+
+        <button
+            class="filter-btn active"
+            data-location="all">
+
+            All
+
+        </button>
+
+
+        <button
+            class="filter-btn"
+            data-location="nairobi">
+
+            Nairobi
+
+        </button>
+
+
+        <button
+            class="filter-btn"
+            data-location="kiambu">
+
+            Kiambu
+
+        </button>
+
+
+        <button
+            class="filter-btn"
+            data-location="nakuru">
+
+            Nakuru
+
+        </button>
+
+
+        <!-- PROPERTY TYPE -->
+
+        <select
+            class="type-filter"
+            id="typeFilter">
+
+            <option value="all">
+                All property types
+            </option>
+
+            <option value="house">
+                Houses
+            </option>
+
+            <option value="apartment">
+                Apartments
+            </option>
+
+        </select>
+
+
+        <button
+            class="clear-btn"
+            id="clearFilters">
+
+            Clear filters
+
+        </button>
+
+    </section>
+
+
+
+    <!-- =================================================
+         PROPERTY GRID
+    ================================================== -->
+
+    <section
+        class="property-grid"
+        id="propertyGrid">
+
+
+        <!-- =================================================
+             PROPERTY 1
+        ================================================== -->
+
+        <article
+            class="property-card"
+            data-location="ruiru kiambu"
+            data-price="18500000"
+            data-type="house"
+            data-title="modern family house">
+
+
+            <div class="image-wrapper">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=85"
+                    alt="Modern family house in Ruiru">
+
+
+                <span class="property-badge">
+                    For Sale
+                </span>
+
+
+                <button
+                    class="favorite-btn"
+                    aria-label="Save Modern Family House">
+
+                    ♡
+
+                </button>
+
+            </div>
+
+
+            <div class="property-info">
+
+
+                <div class="location">
+                    📍 Ruiru, Kiambu
+                </div>
+
+
+                <h3>
+                    Modern Family House
+                </h3>
+
+
+                <p class="description">
+                    A spacious modern family home
+                    in a peaceful neighborhood,
+                    suitable for a growing family.
+                </p>
+
+
+                <div class="property-details">
+
+                    <span>
+                        🛏 4 Beds
+                    </span>
+
+                    <span>
+                        🛁 3 Baths
+                    </span>
+
+                    <span>
+                        📐 2,500 sq ft
+                    </span>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <div class="price">
+
+                        <strong>
+                            KSh 18.5M
+                        </strong>
+
+                    </div>
+
+
+                    <a
+                        href="property-details.html?id=1"
+                        class="details-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- =================================================
+             PROPERTY 2
+        ================================================== -->
+
+        <article
+            class="property-card"
+            data-location="kileleshwa nairobi"
+            data-price="85000"
+            data-type="apartment"
+            data-title="stylish city apartment">
+
+
+            <div class="image-wrapper">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85"
+                    alt="Stylish city apartment in Kileleshwa">
+
+
+                <span class="property-badge rent">
+                    For Rent
+                </span>
+
+
+                <button
+                    class="favorite-btn"
+                    aria-label="Save Stylish City Apartment">
+
+                    ♡
+
+                </button>
+
+            </div>
+
+
+            <div class="property-info">
+
+
+                <div class="location">
+                    📍 Kileleshwa, Nairobi
+                </div>
+
+
+                <h3>
+                    Stylish City Apartment
+                </h3>
+
+
+                <p class="description">
+                    A modern apartment with
+                    comfortable living spaces,
+                    convenient amenities and
+                    easy access to the city.
+                </p>
+
+
+                <div class="property-details">
+
+                    <span>
+                        🛏 3 Beds
+                    </span>
+
+                    <span>
+                        🛁 2 Baths
+                    </span>
+
+                    <span>
+                        🚗 Parking
+                    </span>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <div class="price">
+
+                        <strong>
+                            KSh 85K
+                        </strong>
+
+                        <span>
+                            / month
+                        </span>
+
+                    </div>
+
+
+                    <a
+                        href="property-details.html?id=2"
+                        class="details-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- =================================================
+             PROPERTY 3
+        ================================================== -->
+
+        <article
+            class="property-card"
+            data-location="kilimani nairobi"
+            data-price="120000"
+            data-type="apartment"
+            data-title="luxury serviced apartment">
+
+
+            <div class="image-wrapper">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85"
+                    alt="Luxury serviced apartment in Kilimani">
+
+
+                <span class="property-badge rent">
+                    For Rent
+                </span>
+
+
+                <button
+                    class="favorite-btn"
+                    aria-label="Save Luxury Serviced Apartment">
+
+                    ♡
+
+                </button>
+
+            </div>
+
+
+            <div class="property-info">
+
+
+                <div class="location">
+                    📍 Kilimani, Nairobi
+                </div>
+
+
+                <h3>
+                    Luxury Serviced Apartment
+                </h3>
+
+
+                <p class="description">
+                    A beautifully furnished apartment
+                    offering modern interiors and
+                    comfortable city living.
+                </p>
+
+
+                <div class="property-details">
+
+                    <span>
+                        🛏 2 Beds
+                    </span>
+
+                    <span>
+                        🛁 2 Baths
+                    </span>
+
+                    <span>
+                        🛋 Furnished
+                    </span>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <div class="price">
+
+                        <strong>
+                            KSh 120K
+                        </strong>
+
+                        <span>
+                            / month
+                        </span>
+
+                    </div>
+
+
+                    <a
+                        href="property-details.html?id=3"
+                        class="details-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+
+        <!-- =================================================
+             PROPERTY 4
+        ================================================== -->
+
+        <article
+            class="property-card"
+            data-location="nakuru"
+            data-price="9500000"
+            data-type="house"
+            data-title="spacious family home">
+
+
+            <div class="image-wrapper">
+
+                <img
+                    src="https://images.unsplash.com/photo-1605146769289-440113cc3d00?auto=format&fit=crop&w=900&q=85"
+                    alt="Spacious family home in Nakuru">
+
+
+                <span class="property-badge">
+                    For Sale
+                </span>
+
+
+                <button
+                    class="favorite-btn"
+                    aria-label="Save Spacious Family Home">
+
+                    ♡
+
+                </button>
+
+            </div>
+
+
+            <div class="property-info">
+
+
+                <div class="location">
+                    📍 Nakuru
+                </div>
+
+
+                <h3>
+                    Spacious Family Home
+                </h3>
+
+
+                <p class="description">
+                    A comfortable family home
+                    located in a quiet residential
+                    neighborhood with a spacious yard.
+                </p>
+
+
+                <div class="property-details">
+
+                    <span>
+                        🛏 3 Beds
+                    </span>
+
+                    <span>
+                        🛁 2 Baths
+                    </span>
+
+                    <span>
+                        🌳 Garden
+                    </span>
+
+                </div>
+
+
+                <div class="card-footer">
+
+                    <div class="price">
+
+                        <strong>
+                            KSh 9.5M
+                        </strong>
+
+                    </div>
+
+
+                    <a
+                        href="property-details.html?id=4"
+                        class="details-btn">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         EMPTY STATE
+    ================================================== -->
+
+    <section
+        class="empty-state"
+        id="emptyState"
+        hidden>
+
+
+        <div class="empty-icon">
+            ⌂
+        </div>
+
+
+        <h3>
+            No properties found
+        </h3>
+
+
+        <p>
+            Try changing your search
+            or removing some filters.
+        </p>
+
+
+        <button
+            class="clear-empty-btn"
+            id="clearEmpty">
+
+            Show all properties
+
+        </button>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+
+    <div class="container footer-content">
+
+
+        <div>
+
+            <a
+                href="index.html"
+                class="footer-logo">
+
+                <span>
+                    ⌂
+                </span>
+
+                HavenHub
+
+            </a>
+
+
+            <p>
+                Find your next place to call home.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="property.html">
+                Properties
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 HavenHub. All rights reserved.
+
+    </div>
+
+</footer>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script src="property.js"></script>
+
+</body>
+
+</html>

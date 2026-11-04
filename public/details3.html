@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nairobi City Apartment | HavenHub</title>
+
+    <!-- Nairobi City Apartment stylesheet -->
+    <link rel="stylesheet" href="details3.css">
+
+    <!-- HavenHub fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- ==============================================
+         NAVIGATION
+    =============================================== -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⌂</span>
+                <span>HavenHub</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="bnb.html">Short Stay Rentals</a>
+                <a href="properties.html">Properties</a>
+                <a href="lands.html">Lands</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="register.html" class="register-btn">Sign Up</a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- ==============================================
+         PROPERTY DETAILS
+    =============================================== -->
+    <main class="details-page">
+
+        <!-- Breadcrumb navigation -->
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="bnb.html">Short Stay Rentals</a>
+            <span>/</span>
+            <span>Nairobi City Apartment</span>
+        </div>
+
+
+        <!-- Property heading -->
+        <section class="property-heading">
+            <div>
+                <p class="property-category">SHORT STAY RENTAL</p>
+
+                <h1>Nairobi City Apartment</h1>
+
+                <p class="property-location">
+                    Nairobi, Kenya
+                </p>
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+             PROPERTY IMAGE GALLERY
+        =========================================== -->
+        <section class="property-gallery">
+
+            <!-- Main property image -->
+            <div class="main-image">
+                <img
+                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80"
+                    alt="Modern Nairobi City Apartment"
+                    loading="eager"
+                    onerror="this.onerror=null; this.alt='Apartment image unavailable';"
+                >
+            </div>
+
+            <!-- Additional apartment images -->
+            <div class="gallery-side">
+
+                <div class="gallery-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"
+                        alt="Modern apartment living room"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.alt='Living room image unavailable';"
+                    >
+                </div>
+
+                <div class="gallery-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80"
+                        alt="Contemporary apartment interior"
+                        loading="lazy"
+                        onerror="this.onerror=null; this.alt='Apartment interior image unavailable';"
+                    >
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+             PROPERTY INFORMATION AND ENQUIRY
+        =========================================== -->
+        <div class="details-layout">
+
+            <!-- Property information -->
+            <section class="property-information">
+
+                <!-- Description -->
+                <div class="property-summary">
+                    <h2>About this apartment</h2>
+
+                    <p>
+                        A modern apartment conveniently located close to
+                        restaurants, shopping and major city routes.
+                    </p>
+
+                    <p>
+                        It is a practical choice for guests visiting Nairobi
+                        for business, leisure or a short city break.
+                    </p>
+                </div>
+
+
+                <!-- Property features -->
+                <div class="property-features">
+                    <h2>Property features</h2>
+
+                    <div class="features-grid">
+
+                        <div class="feature-item">
+                            <span class="feature-icon">🛏️</span>
+                            <div>
+                                <strong>1 bed</strong>
+                                <span>One-bedroom accommodation</span>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <span class="feature-icon">📶</span>
+                            <div>
+                                <strong>Wi-Fi</strong>
+                                <span>Internet connectivity</span>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <span class="feature-icon">📍</span>
+                            <div>
+                                <strong>Nairobi</strong>
+                                <span>Nairobi County, Kenya</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- Location -->
+                <div class="property-location-section">
+                    <h2>Location</h2>
+
+                    <p>Nairobi, Kenya</p>
+
+                    <p>
+                        The apartment is conveniently located near
+                        restaurants, shopping and major city routes.
+                        Contact the host for the exact location and
+                        check-in arrangements.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- ======================================
+                 ENQUIRY FORM
+            ======================================= -->
+            <aside class="contact-card">
+
+                <div class="contact-card-header">
+                    <h2>Plan your stay</h2>
+
+                    <p>
+                        Send an enquiry to learn more about availability.
+                    </p>
+                </div>
+
+
+                <form id="contactForm">
+
+                    <div class="form-group">
+                        <label for="name">Full name</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="phone">Phone number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                            autocomplete="tel"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="checkin">Check-in date</label>
+
+                        <input
+                            type="date"
+                            id="checkin"
+                            name="checkin"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="checkout">Check-out date</label>
+
+                        <input
+                            type="date"
+                            id="checkout"
+                            name="checkout"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="message">Message to the host</label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="3"
+                            placeholder="Tell the host about your planned stay"
+                        ></textarea>
+                    </div>
+
+
+                    <button type="submit" class="submit-btn">
+                        Send Enquiry
+                    </button>
+
+                    <p
+                        id="enquiryMessage"
+                        class="payment-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+
+                <p class="contact-note">
+                    Sending an enquiry does not confirm a booking
+                    or charge you.
+                </p>
+
+
+                <!-- ==================================
+                     PAYMENT METHODS
+                =================================== -->
+                <section
+                    class="payment-section"
+                    aria-labelledby="paymentHeading"
+                >
+
+                    <h3 id="paymentHeading">Payment Methods</h3>
+
+                    <p class="payment-description">
+                        Choose your preferred payment method when
+                        making a reservation.
+                    </p>
+
+
+                    <form id="paymentMethodForm">
+
+                        <div class="payment-options">
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="Visa"
+                                    required
+                                >
+                                <span class="payment-icon">VISA</span>
+                                <span>Visa</span>
+                            </label>
+
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="Mastercard"
+                                >
+                                <span class="payment-icon">MC</span>
+                                <span>Mastercard</span>
+                            </label>
+
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="M-PESA"
+                                >
+                                <span class="payment-icon">M-PESA</span>
+                                <span>M-PESA</span>
+                            </label>
+
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="Airtel Money"
+                                >
+                                <span class="payment-icon">Airtel</span>
+                                <span>Airtel Money</span>
+                            </label>
+
+                        </div>
+
+
+                        <p class="payment-notice">
+                            Payments will be processed securely once
+                            a supported payment gateway is integrated.
+                        </p>
+
+
+                        <button type="submit" class="payment-submit">
+                            Continue to Payment
+                        </button>
+
+
+                        <p
+                            id="paymentMessage"
+                            class="payment-message"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+                    </form>
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==============================================
+         FOOTER
+    =============================================== -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">⌂</span>
+                    <span>HavenHub</span>
+                </a>
+
+                <p>
+                    Find a place to stay, discover properties, and explore
+                    land opportunities with HavenHub.
+                </p>
+            </div>
+
+
+            <div class="footer-links">
+                <h3>Explore</h3>
+
+                <a href="bnb.html">Short Stay Rentals</a>
+                <a href="properties.html">Properties</a>
+                <a href="lands.html">Lands</a>
+            </div>
+
+
+            <div class="footer-links">
+                <h3>Company</h3>
+
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="list-property.html">List Your Property</a>
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 HavenHub. All rights reserved.</p>
+        </div>
+
+    </footer>
+
+
+    <!-- Nairobi City Apartment JavaScript -->
+    <script src="details3.js"></script>
+
+</body>
+</html>

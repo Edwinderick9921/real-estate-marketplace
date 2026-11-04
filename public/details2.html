@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cozy Weekend Getaway | HavenHub</title>
+
+    <link rel="stylesheet" href="details2.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">⌂</span>
+                <span>HavenHub</span>
+            </a>
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="navLinks"
+            >
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="bnb.html">Short Stay Rentals</a>
+                <a href="properties.html">Properties</a>
+                <a href="lands.html">Lands</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <!-- Shown when the visitor is logged out -->
+            <div class="nav-actions" id="authLinks">
+                <a href="login.html" class="login-btn">Login</a>
+                <a href="register.html" class="register-btn">Sign Up</a>
+            </div>
+
+            <!-- Shown when the visitor is logged in -->
+            <div
+                class="nav-actions"
+                id="userLinks"
+                style="display: none;"
+            >
+                <span id="userName" aria-live="polite"></span>
+                <a href="profile.html" class="login-btn">My Profile</a>
+                <button
+                    type="button"
+                    id="logoutButton"
+                    class="register-btn"
+                >
+                    Logout
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- Property details -->
+    <main class="details-page">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="bnb.html">Short Stay Rentals</a>
+            <span>/</span>
+            <span>Cozy Weekend Getaway</span>
+        </div>
+
+        <section class="property-heading">
+            <div>
+                <p class="property-category">SHORT STAY RENTAL</p>
+                <h1>Cozy Weekend Getaway</h1>
+                <p class="property-location">Naivasha, Nakuru County</p>
+            </div>
+
+            <div class="property-price">
+                <strong>KSh 8,000</strong>
+                <span>per night</span>
+            </div>
+        </section>
+
+
+        <!-- Property image gallery -->
+        <section class="property-gallery">
+
+            <div class="main-image">
+                <img
+                    src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80"
+                    alt="Cozy Weekend Getaway in Naivasha"
+                    loading="eager"
+                >
+            </div>
+
+            <div class="gallery-side">
+
+                <div class="gallery-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80"
+                        alt="Interior of Cozy Weekend Getaway"
+                        loading="lazy"
+                    >
+                </div>
+
+                <div class="gallery-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+                        alt="Garden at Cozy Weekend Getaway"
+                        loading="lazy"
+                    >
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Property information and booking enquiry -->
+        <div class="details-layout">
+
+            <section class="property-information">
+
+                <div class="property-summary">
+                    <h2>About this rental</h2>
+
+                    <p>
+                        Enjoy a relaxing stay at Cozy Weekend Getaway in
+                        Naivasha. This comfortable rental is ideal for a
+                        weekend escape, offering a welcoming atmosphere
+                        and a garden where you can unwind.
+                    </p>
+                </div>
+
+                <div class="property-features">
+                    <h2>Property features</h2>
+
+                    <div class="features-grid">
+
+                        <div class="feature-item">
+                            <span class="feature-icon">🛏️</span>
+                            <div>
+                                <strong>2 beds</strong>
+                                <span>Comfortable sleeping space</span>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <span class="feature-icon">🌿</span>
+                            <div>
+                                <strong>Garden</strong>
+                                <span>Outdoor relaxation space</span>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <span class="feature-icon">📍</span>
+                            <div>
+                                <strong>Naivasha</strong>
+                                <span>Nakuru County, Kenya</span>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <span class="feature-icon">💰</span>
+                            <div>
+                                <strong>KSh 8,000</strong>
+                                <span>Per night</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="property-location-section">
+                    <h2>Location</h2>
+
+                    <p>Naivasha, Nakuru County, Kenya</p>
+
+                    <p>
+                        Contact the host for more information about the
+                        exact location and check-in arrangements.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- Booking enquiry -->
+            <aside class="contact-card">
+
+                <div class="contact-card-header">
+                    <h2>Plan your stay</h2>
+                    <p>Send an enquiry to learn more about availability.</p>
+                </div>
+
+                <div class="sidebar-price">
+                    <strong>KSh 8,000</strong>
+                    <span>/ night</span>
+                </div>
+
+                <form id="contactForm">
+
+                    <div class="form-group">
+                        <label for="name">Full name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone number</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your phone number"
+                            autocomplete="tel"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkin">Check-in date</label>
+                        <input
+                            type="date"
+                            id="checkin"
+                            name="checkin"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkout">Check-out date</label>
+                        <input
+                            type="date"
+                            id="checkout"
+                            name="checkout"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message to the host</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="3"
+                            placeholder="Tell the host about your planned stay"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        Send Enquiry
+                    </button>
+
+                </form>
+
+                <p class="contact-note">
+                    Sending an enquiry does not confirm a booking or charge you.
+                </p>
+
+
+                <!-- Payment methods -->
+                <section
+                    class="payment-section"
+                    aria-labelledby="paymentHeading"
+                >
+                    <h3 id="paymentHeading">Payment Methods</h3>
+
+                    <p class="payment-description">
+                        Select your preferred payment method for your stay.
+                    </p>
+
+                    <form id="paymentMethodForm">
+
+                        <div class="payment-options">
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="Visa"
+                                    required
+                                >
+                                <img
+                                    class="gateway-logo"
+                                    src="https://cdn.simpleicons.org/visa/1434CB"
+                                    alt=""
+                                    onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+                                >
+                                <span class="gateway-fallback" hidden>VISA</span>
+                                <span>Visa</span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="Mastercard"
+                                >
+                                <img
+                                    class="gateway-logo"
+                                    src="https://cdn.simpleicons.org/mastercard/EB001B"
+                                    alt=""
+                                    onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+                                >
+                                <span class="gateway-fallback" hidden>MC</span>
+                                <span>Mastercard</span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="American Express"
+                                >
+                                <img
+                                    class="gateway-logo"
+                                    src="https://cdn.simpleicons.org/americanexpress/2E77BC"
+                                    alt=""
+                                    onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+                                >
+                                <span class="gateway-fallback" hidden>AMEX</span>
+                                <span>American Express</span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="PayPal"
+                                >
+                                <img
+                                    class="gateway-logo"
+                                    src="https://cdn.simpleicons.org/paypal/003087"
+                                    alt=""
+                                    onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+                                >
+                                <span class="gateway-fallback" hidden>PayPal</span>
+                                <span>PayPal</span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="Google Pay"
+                                >
+                                <img
+                                    class="gateway-logo"
+                                    src="https://cdn.simpleicons.org/googlepay/4285F4"
+                                    alt=""
+                                    onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+                                >
+                                <span class="gateway-fallback" hidden>G Pay</span>
+                                <span>Google Pay</span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="Apple Pay"
+                                >
+                                <img
+                                    class="gateway-logo"
+                                    src="https://cdn.simpleicons.org/applepay/000000"
+                                    alt=""
+                                    onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+                                >
+                                <span class="gateway-fallback" hidden>Apple Pay</span>
+                                <span>Apple Pay</span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="M-PESA"
+                                >
+                                <img
+                                    class="gateway-logo"
+                                    src="https://cdn.simpleicons.org/mpesa/4CAF50"
+                                    alt=""
+                                    onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+                                >
+                                <span class="gateway-fallback" hidden>M-PESA</span>
+                                <span>M-PESA</span>
+                            </label>
+
+                            <label class="payment-option">
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="Airtel Money"
+                                >
+                                <img
+                                    class="gateway-logo"
+                                    src="https://cdn.simpleicons.org/airtel/FF0000"
+                                    alt=""
+                                    onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+                                >
+                                <span class="gateway-fallback" hidden>Airtel</span>
+                                <span>Airtel Money</span>
+                            </label>
+
+                        </div>
+
+                        <p class="payment-notice">
+                            Payment processing will become available once
+                            a supported payment gateway is integrated.
+                        </p>
+
+                        <button type="submit" class="payment-submit">
+                            Continue to Payment
+                        </button>
+
+                        <p
+                            id="paymentMessage"
+                            class="payment-message"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+                    </form>
+                </section>
+
+            </aside>
+        </div>
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">⌂</span>
+                    <span>HavenHub</span>
+                </a>
+
+                <p>
+                    Find a place to stay, discover properties, and explore
+                    land opportunities with HavenHub.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Explore</h3>
+                <a href="bnb.html">Short Stay Rentals</a>
+                <a href="properties.html">Properties</a>
+                <a href="lands.html">Lands</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>Company</h3>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+                <a href="list-property.html">List Your Property</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 HavenHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="details2.js"></script>
+
+</body>
+</html>
