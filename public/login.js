@@ -178,14 +178,22 @@ loginForm.addEventListener("submit", async function (event) {
 
 
         // =========================================
-        // REDIRECT TO HOMEPAGE
-        // =========================================
+// REDIRECT BASED ON USER ROLE
+// =========================================
 
-        setTimeout(() => {
+setTimeout(() => {
 
-            window.location.href = "/index.html";
+    if (data.user.role === "admin") {
 
-        }, 1000);
+        window.location.href = "/admin.html";
+
+    } else {
+
+        window.location.href = "/index.html";
+
+    }
+
+}, 1000);
 
 
     } catch (error) {
@@ -208,3 +216,4 @@ loginForm.addEventListener("submit", async function (event) {
     }
 
 });
+

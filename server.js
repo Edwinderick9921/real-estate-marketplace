@@ -218,7 +218,21 @@ const profileUpload =
 // ======================================================
 // 8. SERVE HAVENHUB WEBSITE
 // ======================================================
+app.get("/admin.html", function (req, res) {
 
+    if (!req.session.user) {
+        return res.redirect("/login.html");
+    }
+
+    if (req.session.user.role !== "admin") {
+        return res.redirect("/index.html");
+    }
+
+    res.sendFile(
+        path.join(__dirname, "public", "admin.html")
+    );
+
+});
 app.use(
     express.static(
         path.join(
@@ -613,9 +627,9 @@ app.post(
     async function (
         req,
         res
-    ) {
-
-        try {
+    ) 
+{
+    try {
 
             const {
                 email,
@@ -730,59 +744,42 @@ app.post(
 
 
             // Remember me
-            if (
-                rememberMe === true
-            ) {
+if (rememberMe === true) {
+    req.session.cookie.maxAge =
+        30 * 24 * 60 * 60 * 1000;
+}
 
-                req.session.cookie.maxAge =
-                    30 *
-                    24 *
-                    60 *
-                    60 *
-                    1000;
-            }
+console.log(`User logged in: ${user.email}`);
 
+// Save the session before responding
+req.session.save((err) => {
+    if (err) {
+        console.error("Session save error:", err);
 
-            console.log(
-                `User logged in: ${user.email}`
-            );
-
-
-            return res.status(200).json({
-
-                success: true,
-
-                message:
-                    "Login successful.",
-
-                user:
-                    req.session.user
-            });
-
-
-        } catch (error) {
-
-            console.error(
-                "Login error:"
-            );
-
-            console.error(
-                error
-            );
-
-
-            return res.status(500).json({
-
-                success: false,
-
-                message:
-                    "Something went wrong while logging in."
-            });
-        }
+        return res.status(500).json({
+            success: false,
+            message: "Login successful, but session could not be saved."
+        });
     }
+
+    return res.status(200).json({
+        success: true,
+        message: "Login successful.",
+        user: req.session.user
+    });
+});
+
+} catch (error) {
+    console.error("Login error:");
+    console.error(error);
+
+    return res.status(500).json({
+        success: false,
+        message: "Something went wrong while logging in."
+    });
+}
+}
 );
-
-
 // ======================================================
 // 16. FORGOT PASSWORD
 // ======================================================
@@ -1230,6 +1227,264 @@ app.get(
     }
 );
 
+// ======================================================
+// ADMIN AUTHENTICATION MIDDLEWARE
+// ======================================================
+
+function requireAdmin(req, res, next) {
+
+    if (!req.session.user) {
+        return res.status(401).json({
+            success: false,
+            message: "Please login first."
+        });
+    }
+
+    if (req.session.user.role !== "admin") {
+        return res.status(403).json({
+            success: false,
+            message: "Admin access required."
+        });
+    }
+
+    next();
+}
+
+
+// ======================================================
+// ADMIN DASHBOARD STATISTICS
+// ======================================================
+
+app.get(
+    "/api/admin/stats",
+    requireAdmin,
+    async function (req, res) {
+
+        try {
+
+            const [propertyStats] = await db.execute(`
+                SELECT
+                    COUNT(*) AS totalProperties,
+                    SUM(status = 'pending') AS pendingProperties,
+                    SUM(status = 'approved') AS approvedProperties
+                FROM properties
+            `);
+
+            const [userStats] = await db.execute(`
+                SELECT COUNT(*) AS totalUsers
+                FROM users
+            `);
+
+            res.json({
+                success: true,
+                stats: {
+                    totalProperties:
+                        Number(propertyStats[0].totalProperties || 0),
+
+                    pendingProperties:
+                        Number(propertyStats[0].pendingProperties || 0),
+
+                    approvedProperties:
+                        Number(propertyStats[0].approvedProperties || 0),
+
+                    totalUsers:
+                        Number(userStats[0].totalUsers || 0)
+                }
+            });
+
+        } catch (error) {
+
+            console.error("Admin statistics error:", error);
+
+            res.status(500).json({
+                success: false,
+                message: "Failed to load dashboard statistics."
+            });
+        }
+    }
+);
+
+
+// ======================================================
+// GET ALL REGISTERED USERS
+// ======================================================
+
+app.get(
+    "/api/admin/users",
+    requireAdmin,
+    async function (req, res) {
+
+        try {
+
+            const [users] = await db.execute(`
+                SELECT
+                    id,
+                    name,
+                    email,
+                    phone,
+                    role,
+                    location,
+                    profile_image,
+                    created_at
+                FROM users
+                ORDER BY created_at DESC
+            `);
+
+            res.json({
+                success: true,
+                users: users
+            });
+
+        } catch (error) {
+
+            console.error("Admin users error:", error);
+
+            res.status(500).json({
+                success: false,
+                message: "Failed to load users."
+            });
+        }
+    }
+);
+
+
+// ======================================================
+// GET ALL PROPERTY LISTINGS FOR ADMIN
+// ======================================================
+
+app.get(
+    "/api/admin/properties",
+    requireAdmin,
+    async function (req, res) {
+
+        try {
+
+            const [properties] = await db.execute(`
+                SELECT
+                    properties.id,
+                    properties.user_id,
+                    properties.title,
+                    properties.type,
+                    properties.location,
+                    properties.price,
+                    properties.description,
+                    properties.status,
+                    properties.created_at,
+                    users.name AS owner_name,
+                    users.email AS owner_email,
+                    users.phone AS owner_phone
+                FROM properties
+                LEFT JOIN users
+                    ON properties.user_id = users.id
+                ORDER BY properties.created_at DESC
+            `);
+
+            res.json({
+                success: true,
+                properties: properties
+            });
+
+        } catch (error) {
+
+            console.error("Admin properties error:", error);
+
+            res.status(500).json({
+                success: false,
+                message: "Failed to load properties."
+            });
+        }
+    }
+);
+
+
+// ======================================================
+// APPROVE PROPERTY
+// ======================================================
+
+app.put(
+    "/api/admin/properties/:id/approve",
+    requireAdmin,
+    async function (req, res) {
+
+        try {
+
+            const propertyId = req.params.id;
+
+            const [result] = await db.execute(`
+                UPDATE properties
+                SET status = 'approved'
+                WHERE id = ?
+                AND status = 'pending'
+            `, [propertyId]);
+
+            if (result.affectedRows === 0) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Pending property not found."
+                });
+            }
+
+            res.json({
+                success: true,
+                message: "Property approved successfully."
+            });
+
+        } catch (error) {
+
+            console.error("Property approval error:", error);
+
+            res.status(500).json({
+                success: false,
+                message: "Failed to approve property."
+            });
+        }
+    }
+);
+
+
+// ======================================================
+// REJECT PROPERTY
+// ======================================================
+
+app.put(
+    "/api/admin/properties/:id/reject",
+    requireAdmin,
+    async function (req, res) {
+
+        try {
+
+            const propertyId = req.params.id;
+
+            const [result] = await db.execute(`
+                UPDATE properties
+                SET status = 'rejected'
+                WHERE id = ?
+                AND status = 'pending'
+            `, [propertyId]);
+
+            if (result.affectedRows === 0) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Pending property not found."
+                });
+            }
+
+            res.json({
+                success: true,
+                message: "Property rejected successfully."
+            });
+
+        } catch (error) {
+
+            console.error("Property rejection error:", error);
+
+            res.status(500).json({
+                success: false,
+                message: "Failed to reject property."
+            });
+        }
+    }
+);
 
 // ======================================================
 // 20. GET USER PROFILE
@@ -2752,4 +3007,5 @@ app.listen(
 
         console.log("");
     }
+ 
 );
